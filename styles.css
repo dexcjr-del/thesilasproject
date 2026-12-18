@@ -62,6 +62,49 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.25; }
 .feedback-form { display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
 .feedback-form input, .feedback-form textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; }
 .feedback-form textarea { min-height: 100px; }
+/* TSV alpha report / feedback dialog */
+.tsv-fb-dialog { border: 1px solid var(--border); border-radius: 10px; padding: 0; background: var(--surface); color: var(--text); max-width: 540px; width: calc(100% - 24px); box-shadow: 0 12px 32px rgba(0,0,0,0.28); font-family: var(--font-sans); }
+.tsv-fb-dialog::backdrop { background: rgba(0,0,0,0.52); }
+.tsv-fb-dialog:not([open]) { display: none; }
+.tsv-fb-dialog[open]:not(:modal) { position: fixed; inset: 10% 0 auto; margin: auto; z-index: 400; }
+.tsv-fb-form { padding: 16px 18px 18px; }
+.tsv-fb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; }
+.tsv-fb-head h2 { margin: 0; font-family: var(--font-serif); font-size: 20px; }
+.tsv-fb-x { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 6px; font-size: 20px; line-height: 1; width: 34px; height: 34px; cursor: pointer; }
+.tsv-fb-ctx { margin: 0 0 12px; padding: 8px 10px; background: var(--surface-2); border-radius: 6px; font-size: 12.5px; }
+.tsv-fb-ctx div { display: flex; gap: 8px; }
+.tsv-fb-ctx dt { flex: 0 0 72px; color: var(--muted); font-weight: 600; }
+.tsv-fb-ctx dd { margin: 0; overflow-wrap: anywhere; }
+.tsv-fb-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.tsv-fb-row label { font-size: 13px; font-weight: 600; }
+.tsv-fb-req, .tsv-fb-opt { font-weight: 400; color: var(--muted); }
+.tsv-fb-row select, .tsv-fb-row input, .tsv-fb-row textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; }
+.tsv-fb-row textarea { min-height: 110px; resize: vertical; }
+.tsv-fb-row [aria-invalid="true"] { border-color: #b3261e; }
+.tsv-fb-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.tsv-fb-privacy { font-size: 12.5px; color: var(--muted); margin: 4px 0 12px; }
+.tsv-fb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tsv-fb-btn { display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: var(--font-sans); }
+.tsv-fb-btn:hover { background: var(--surface-2); }
+.tsv-fb-primary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.tsv-fb-btn:disabled { opacity: 0.6; cursor: default; }
+.tsv-fb-dialog .hidden, .tsv-fb-after.hidden, #tsv-fb-body.hidden { display: none !important; }
+.tsv-fb-status { font-size: 14px; margin: 4px 0 12px; }
+.tsv-fb-status:empty { display: none; }
+.tsv-fb-status.ok { color: var(--proved); font-weight: 600; }
+.tsv-fb-status.err { color: #b3261e; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .tsv-fb-status.err { color: #ff8a80; } }
+:root[data-theme="dark"] .tsv-fb-status.err { color: #ff8a80; }
+:root[data-theme="light"] .tsv-fb-status.err, :root[data-theme="sepia"] .tsv-fb-status.err { color: #b3261e; }
+.tsv-fb-dialog :focus-visible, .tsv-fb-link:focus-visible, .tsv-fb-inline:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* triggers */
+.tsv-fb-link { background: none; border: 0; padding: 2px 4px; font: inherit; font-size: 12.5px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.tsv-fb-link:hover { color: var(--accent); }
+.tsv-fb-inline { background: none; border: 0; padding: 0; font: inherit; font-size: 12.5px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.tsv-fb-inline:hover { color: var(--accent); }
+.ch-report { margin-top: 14px; text-align: right; }
+.footer-links { margin-top: 6px; font-size: 12px; }
+.footer-links a, .footer-links button { font-size: 12px; }
 .site-footer { border-top: 1px solid var(--border); padding: 20px 16px; font-size: 12.5px; color: var(--muted); text-align: center; background: var(--surface); }
 @media (max-width: 480px) {
   .wrap { padding: 16px 10px 48px; }

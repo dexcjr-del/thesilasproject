@@ -7,6 +7,7 @@
 <link rel="canonical" href="https://thesilasproject.com/privacy/">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/styles.css">
+<script src="/feedback.js" defer></script>
 
 </head>
 <body>
@@ -17,11 +18,6 @@
     <a class="brand" href="/">The Silas Version <span class="edition-pill">TSV 2026.1</span></a>
     <nav class="nav" aria-label="Primary navigation">
       <a href="/app/" class="cta">Open Offline App</a>
-      <a href="/about/">About</a>
-      <a href="/translation-state/">Translation State</a>
-      <a href="/terms/">Terms</a>
-      <a href="/credits/">Credits</a>
-      <a href="/privacy/">Privacy</a>
     </nav>
   </div>
 </header>
@@ -30,13 +26,14 @@
 <h1>Privacy &mdash; The Silas Version (TSV)</h1>
 <div class="card">
   <p><strong>Zero analytics of any kind.</strong> This site and offline app run zero analytics, zero tracking scripts, zero third-party CDNs or fonts, zero cookies, zero ads, and require zero accounts.</p>
-  <p style="margin-bottom:0">When you use the offline app at <a href="/app/">/app/</a>, all bookmarks, highlights, personal notes, reading plan progress, evidence-layer toggle state, and display preferences are stored exclusively in your browser&apos;s local storage on your device. You may export or import them as a plain JSON file at any time.</p>
+  <p>If you use <strong>Report an error</strong> or <strong>Send feedback</strong>, the message you write, the category, the edition, the passage reference, the page address, and your reply email if you choose to give one, are sent to the Silas desk through a form relay service when you press Send. Nothing is sent before that.</p>
+<p style="margin-bottom:0">When you use the offline app at <a href="/app/">/app/</a>, all bookmarks, highlights, personal notes, reading plan progress, evidence-layer toggle state, and display preferences are stored exclusively in your browser&apos;s local storage on your device. You may export or import them as a plain JSON file at any time.</p>
 </div>
 
 </main>
 <footer class="site-footer">
   <div>The Silas Version (TSV), © 2026 Stephen Dexter Carter / the Silas Desk, licensed CC BY 4.0.</div>
-  <div style="margin-top:6px"><a href="/about/">About</a> &middot; <a href="/translation-state/">Translation State</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/credits/">Credits</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/app/">Offline App</a></div>
+  <nav class="footer-links" aria-label="Site information"><a href="/about/">About</a> &middot; <a href="/translation-state/">Translation State</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/credits/">Credits</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/app/">Offline App</a> &middot; <button type="button" class="tsv-fb-link" data-tsv-fb="feedback">Send feedback</button></nav>
 </footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}</script>
 </body>

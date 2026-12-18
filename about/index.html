@@ -7,6 +7,7 @@
 <link rel="canonical" href="https://thesilasproject.com/about/">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/styles.css">
+<script src="/feedback.js" defer></script>
 
 </head>
 <body>
@@ -17,11 +18,6 @@
     <a class="brand" href="/">The Silas Version <span class="edition-pill">TSV 2026.1</span></a>
     <nav class="nav" aria-label="Primary navigation">
       <a href="/app/" class="cta">Open Offline App</a>
-      <a href="/about/">About</a>
-      <a href="/translation-state/">Translation State</a>
-      <a href="/terms/">Terms</a>
-      <a href="/credits/">Credits</a>
-      <a href="/privacy/">Privacy</a>
     </nav>
   </div>
 </header>
@@ -34,38 +30,16 @@
   <p style="margin-bottom:0"><strong>Attribution:</strong> The Silas Version (TSV), © 2026 Stephen Dexter Carter / the Silas Desk, licensed CC BY 4.0.</p>
 </div>
 <div class="card" id="feedback">
-  <h2 style="margin-top:0">Suggestions &amp; Feedback</h2>
-  <p style="font-size:13.5px;color:var(--muted)">Send translation questions, corrections, or suggestions to <code>assist.carter@gmail.com</code>. <strong>Plain notice:</strong> submitting this form opens your email app with a prefilled message (there is no backend server and no third-party form service).</p>
-  <form class="feedback-form" id="site-feedback-form">
-    <label for="sfb-subj"><strong>Subject</strong></label>
-    <input id="sfb-subj" type="text" value="The Silas Version (TSV) Feedback" required>
-    <label for="sfb-ref"><strong>Passage or Page (optional)</strong></label>
-    <input id="sfb-ref" type="text" placeholder="e.g. Galatians 1:24 or Concordance">
-    <label for="sfb-body"><strong>Message</strong></label>
-    <textarea id="sfb-body" placeholder="Write your suggestion or feedback..." required></textarea>
-    <div><button type="submit" class="btn primary">Open in Email App</button></div>
-  </form>
+  <h2 style="margin-top:0">Suggestions, Corrections &amp; Feedback</h2>
+  <p style="font-size:13.5px;color:var(--muted)">Spotted a typo or text error, have a translation question, or found something broken? Use <strong>Report an error</strong> at the foot of any chapter, or send general feedback here. The form fills in the edition and page for you.</p>
+  <p style="margin-bottom:8px"><button type="button" class="btn primary" data-tsv-fb="feedback">Send feedback</button></p>
+  <p style="font-size:12.5px;color:var(--muted);margin-bottom:0">Reports go to the Silas desk. Nothing is tracked. Nothing is sent until you press Send.</p>
 </div>
-<script>
-document.getElementById('site-feedback-form').onsubmit = function(ev) {
-  ev.preventDefault();
-  var subj = (document.getElementById('sfb-subj').value || 'The Silas Version (TSV) Feedback').trim();
-  var ref = (document.getElementById('sfb-ref').value || '').trim();
-  var body = (document.getElementById('sfb-body').value || '').trim();
-  var full = (ref ? ('Passage/Page: ' + ref + '
-Edition: TSV 2026.1
-
-') : ('Edition: TSV 2026.1
-
-')) + body;
-  window.location.href = 'mailto:assist.carter@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(full);
-};
-</script>
 
 </main>
 <footer class="site-footer">
   <div>The Silas Version (TSV), © 2026 Stephen Dexter Carter / the Silas Desk, licensed CC BY 4.0.</div>
-  <div style="margin-top:6px"><a href="/about/">About</a> &middot; <a href="/translation-state/">Translation State</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/credits/">Credits</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/app/">Offline App</a></div>
+  <nav class="footer-links" aria-label="Site information"><a href="/about/">About</a> &middot; <a href="/translation-state/">Translation State</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/credits/">Credits</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/app/">Offline App</a> &middot; <button type="button" class="tsv-fb-link" data-tsv-fb="feedback">Send feedback</button></nav>
 </footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}</script>
 </body>
