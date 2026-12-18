@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — The Silas Version (TSV)</title>
+<link rel="canonical" href="https://thesilasproject.com/about/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="alpha-bar">Alpha — in testing, not live yet. &middot; Edition: <strong>TSV 2026.1</strong></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">The Silas Version <span class="edition-pill">TSV 2026.1</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/app/" class="cta">Open Offline App</a>
+      <a href="/about/">About</a>
+      <a href="/translation-state/">Translation State</a>
+      <a href="/terms/">Terms</a>
+      <a href="/credits/">Credits</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" class="wrap">
+
+<h1>About The Silas Version (TSV)</h1>
+<div class="card">
+  <p><strong>Scripture first, always.</strong> The text is the authority. Interpretation lives only in notes labeled as notes and never enters the translation text. Christ alone is the center. Line upon line, precept upon precept, here a little, there a little.</p>
+  <p>Every chapter displays its exact translation state visibly. Nothing is presented as proved until graded by the desk, and pattern-completed chapters carry their badge and per-verse confidence until replaced verse for verse by desk drafts.</p>
+  <p style="margin-bottom:0"><strong>Attribution:</strong> The Silas Version (TSV), © 2026 Stephen Dexter Carter / the Silas Desk, licensed CC BY 4.0.</p>
+</div>
+<div class="card" id="feedback">
+  <h2 style="margin-top:0">Suggestions &amp; Feedback</h2>
+  <p style="font-size:13.5px;color:var(--muted)">Send translation questions, corrections, or suggestions to <code>assist.carter@gmail.com</code>. <strong>Plain notice:</strong> submitting this form opens your email app with a prefilled message (there is no backend server and no third-party form service).</p>
+  <form class="feedback-form" id="site-feedback-form">
+    <label for="sfb-subj"><strong>Subject</strong></label>
+    <input id="sfb-subj" type="text" value="The Silas Version (TSV) Feedback" required>
+    <label for="sfb-ref"><strong>Passage or Page (optional)</strong></label>
+    <input id="sfb-ref" type="text" placeholder="e.g. Galatians 1:24 or Concordance">
+    <label for="sfb-body"><strong>Message</strong></label>
+    <textarea id="sfb-body" placeholder="Write your suggestion or feedback..." required></textarea>
+    <div><button type="submit" class="btn primary">Open in Email App</button></div>
+  </form>
+</div>
+<script>
+document.getElementById('site-feedback-form').onsubmit = function(ev) {
+  ev.preventDefault();
+  var subj = (document.getElementById('sfb-subj').value || 'The Silas Version (TSV) Feedback').trim();
+  var ref = (document.getElementById('sfb-ref').value || '').trim();
+  var body = (document.getElementById('sfb-body').value || '').trim();
+  var full = (ref ? ('Passage/Page: ' + ref + '
+Edition: TSV 2026.1
+
+') : ('Edition: TSV 2026.1
+
+')) + body;
+  window.location.href = 'mailto:assist.carter@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(full);
+};
+</script>
+
+</main>
+<footer class="site-footer">
+  <div>The Silas Version (TSV), © 2026 Stephen Dexter Carter / the Silas Desk, licensed CC BY 4.0.</div>
+  <div style="margin-top:6px"><a href="/about/">About</a> &middot; <a href="/translation-state/">Translation State</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/credits/">Credits</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/app/">Offline App</a></div>
+</footer>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}</script>
+</body>
+</html>
