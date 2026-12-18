@@ -68,7 +68,7 @@
       + '<input id="tsv-fb-email" name="reply_email" type="email" autocomplete="email" inputmode="email" maxlength="200"></div>'
       + '<div class="tsv-fb-hp" aria-hidden="true"><label for="tsv-fb-hp">Leave this field empty</label>'
       + '<input id="tsv-fb-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>'
-      + '<p class="tsv-fb-privacy">Reports go to the Silas desk. Nothing is tracked.</p>'
+      + '<p class="tsv-fb-privacy">Reports go to the Silas desk.</p>'
       + '<div class="tsv-fb-actions"><button type="submit" class="tsv-fb-btn tsv-fb-primary" id="tsv-fb-send">Send</button>'
       + '<button type="button" class="tsv-fb-btn" id="tsv-fb-cancel">Cancel</button></div>'
       + '</div>'
