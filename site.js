@@ -1,0 +1,80 @@
+(function(){
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('tsv_site_theme'); } catch(e){}
+  if (saved === 'light' || saved === 'sepia' || saved === 'dark') {
+    root.setAttribute('data-theme', saved);
+  }
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function updateThemeBtn() {
+    var btn = document.getElementById('site-theme-btn');
+    if (!btn) return;
+    var t = currentTheme();
+    btn.textContent = t === 'sepia' ? 'Sepia' : (t === 'dark' ? 'Dark' : 'Light');
+    btn.setAttribute('aria-label', 'Theme: ' + btn.textContent + '. Switch theme');
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    updateThemeBtn();
+    var tb = document.getElementById('site-theme-btn');
+    if (tb) tb.addEventListener('click', function(){
+      var order = ['light', 'sepia', 'dark'];
+      var next = order[(order.indexOf(currentTheme()) + 1) % order.length];
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('tsv_site_theme', next); } catch(e){}
+      updateThemeBtn();
+    });
+
+    var rail = document.getElementById('site-rail');
+    var rt = document.getElementById('btn-rail-toggle');
+    if (rail && rt) {
+      var collapsed = false;
+      try { collapsed = localStorage.getItem('tsv_rail_collapsed') === '1'; } catch(e){}
+      if (collapsed) {
+        rail.classList.add('collapsed');
+        rt.setAttribute('aria-expanded', 'false');
+      }
+      rt.addEventListener('click', function(){
+        var isCol = rail.classList.toggle('collapsed');
+        rt.setAttribute('aria-expanded', String(!isCol));
+        try { localStorage.setItem('tsv_rail_collapsed', isCol ? '1' : '0'); } catch(e){}
+      });
+    }
+
+    var studyBtn = document.getElementById('mobile-study-btn');
+    var studySheet = document.getElementById('mobile-study-sheet');
+    if (studyBtn && studySheet) {
+      studyBtn.addEventListener('click', function(){
+        var open = studySheet.classList.toggle('open');
+        studyBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', function(e){
+        if (!studySheet.classList.contains('open')) return;
+        if (!studySheet.contains(e.target) && !studyBtn.contains(e.target)) {
+          studySheet.classList.remove('open');
+          studyBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape' && studySheet.classList.contains('open')) {
+          studySheet.classList.remove('open');
+          studyBtn.setAttribute('aria-expanded', 'false');
+          studyBtn.focus();
+        }
+      });
+    }
+
+    var bf = document.getElementById('front-book-filter');
+    if (bf) {
+      bf.addEventListener('input', function(){
+        var q = bf.value.trim().toLowerCase();
+        document.querySelectorAll('.book-link[data-bname]').forEach(function(el){
+          el.classList.toggle('hidden', !!q && el.dataset.bname.indexOf(q) === -1);
+        });
+      });
+    }
+  });
+})();

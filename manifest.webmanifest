@@ -4,7 +4,7 @@
   "start_url": "/app/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#faf8f4",
-  "theme_color": "#7a4b2a",
-  "description": "The Silas Version (TSV) \u2014 Scripture first, always. Offline Bible app with Hebrew & Greek concordance and verified connection map."
+  "background_color": "#f4efe4",
+  "theme_color": "#5e3c22",
+  "description": "The Silas Version (TSV) \u2014 Scripture first, always. Offline Bible study app with Hebrew & Greek concordance and verified connection map."
 }
