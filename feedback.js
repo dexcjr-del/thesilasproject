@@ -132,7 +132,18 @@
     }).join('');
     var cat = dlg.querySelector('#tsv-fb-cat');
     cat.value = mode === 'feedback' ? 'Other' : 'Typo / text error';
-    dlg.querySelector('#tsv-fb-msg').value = '';
+    if (opts && opts.category) {
+      var foundOpt = false;
+      for (var oi = 0; oi < cat.options.length; oi++) {
+        if (cat.options[oi].value === opts.category) { cat.value = opts.category; foundOpt = true; break; }
+      }
+      if (!foundOpt) {
+        var optEl = document.createElement('option');
+        optEl.value = opts.category; optEl.textContent = opts.category;
+        cat.appendChild(optEl); cat.value = opts.category;
+      }
+    }
+    dlg.querySelector('#tsv-fb-msg').value = (opts && opts.prefill) ? String(opts.prefill) : '';
     dlg.querySelector('#tsv-fb-email').value = '';
     dlg.querySelector('#tsv-fb-hp').value = '';
     dlg.querySelector('#tsv-fb-send').disabled = false;

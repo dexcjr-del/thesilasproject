@@ -235,5 +235,11 @@
     if (t.closest('#btn-font-inc')) { event('settings:font-larger', 'Font larger'); return; }
     if (t.closest('#btn-theme')) { later(function () { event('settings:theme-' + slug(document.documentElement.getAttribute('data-theme') || 'unknown'), 'Theme changed'); }); return; }
     if (t.closest('#btn-spacing')) { event('settings:spacing', 'Spacing toggled'); return; }
+    var gEl = t.closest('[data-open-guide]');
+    if (gEl) { event('guide-open:' + slug(gEl.dataset.openGuide), 'Study guide opened'); return; }
   }, true);
+  document.addEventListener('silas:trace', function (ev) {
+    event('trace-run', 'Trace a Connection run');
+    if (ev && ev.detail && ev.detail.empty) event('trace-empty', 'Trace a Connection empty');
+  });
 })();

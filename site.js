@@ -77,4 +77,35 @@
       });
     }
   });
+
+  var scratchBox = document.getElementById('ch-scratch-ta');
+  if (scratchBox) {
+    var sk = 'silas_bible_study_v1';
+    var ck = scratchBox.dataset.chkey;
+    var statEl = document.getElementById('ch-scratch-stat');
+    function loadScratch() {
+      try {
+        var raw = JSON.parse(localStorage.getItem(sk) || '{}');
+        if (raw && raw.chapterNotes && raw.chapterNotes[ck]) {
+          scratchBox.value = raw.chapterNotes[ck].text || '';
+          if (statEl) statEl.textContent = 'Saved locally (synced with Study App Notebook)';
+        }
+      } catch (e) {}
+    }
+    loadScratch();
+    var saveBtn = document.getElementById('ch-scratch-save');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(sk) || '{}') || {};
+          if (!raw.chapterNotes) raw.chapterNotes = {};
+          var val = scratchBox.value.trim();
+          if (!val) delete raw.chapterNotes[ck];
+          else raw.chapterNotes[ck] = { text: val, updated: new Date().toISOString() };
+          localStorage.setItem(sk, JSON.stringify(raw));
+          if (statEl) statEl.textContent = val ? 'Saved locally ✓ (visible in Study App Notebook)' : 'Cleared';
+        } catch (e) {}
+      });
+    }
+  }
 })();
