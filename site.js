@@ -76,7 +76,6 @@
         });
       });
     }
-  });
 
   var scratchBox = document.getElementById('ch-scratch-ta');
   if (scratchBox) {
@@ -108,4 +107,42 @@
       });
     }
   }
+  // Highlight #v-N verse target on static chapter pages
+  function markTargetVerse() {
+    var h = location.hash || '';
+    if (!/^#v-[0-9]+$/.test(h)) return;
+    document.querySelectorAll('.verse.v-targeted').forEach(function(el){ el.classList.remove('v-targeted'); });
+    var t = document.getElementById(h.slice(1));
+    if (t) {
+      t.classList.add('v-targeted');
+      try { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e) {}
+    }
+  }
+  markTargetVerse();
+  window.addEventListener('hashchange', markTargetVerse);
+
+  // Show clickable verse note indicator on static chapter pages for verses with local notes
+  if (scratchBox && scratchBox.dataset.chkey) {
+    try {
+      var rawNotes = JSON.parse(localStorage.getItem(sk) || '{}');
+      var vnotes = (rawNotes && rawNotes.notes) || {};
+      var ckPrefix = scratchBox.dataset.chkey + ':';
+      var parts = scratchBox.dataset.chkey.split(':');
+      var bcode = parts[0], cnum = parts[1];
+      Object.keys(vnotes).forEach(function(k) {
+        if (k.indexOf(ckPrefix) !== 0) return;
+        if (!vnotes[k] || !vnotes[k].text) return;
+        var vn = k.slice(ckPrefix.length);
+        var vEl = document.getElementById('v-' + vn);
+        if (!vEl || vEl.querySelector('.static-vnote-ind')) return;
+        var a = document.createElement('a');
+        a.className = 'static-vnote-ind';
+        a.href = '/app/#tsv2026.1/' + bcode + '.' + cnum + '.' + vn;
+        a.title = 'Personal note saved — click to view or edit in Study App';
+        a.innerHTML = '&#9998; Note';
+        vEl.appendChild(a);
+      });
+    } catch (e) {}
+  }
+  });
 })();
