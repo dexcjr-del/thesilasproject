@@ -2,23 +2,19 @@
    Shared by the static site pages and the public offline app (/app/).
    Network: nothing is sent until the reader presses Send. No scripts are loaded from
    other sites, no cookies are set, nothing is stored. Delivery uses the FormSubmit
-   form relay; the destination address is not written in plain text anywhere. */
+   form relay, addressed by its activated alias. */
 (function () {
   'use strict';
   if (window.TSVFeedback) return;
 
   var EDITION = 'TSV 2026.1';
-  // FormSubmit relay target. Prefer the random alias FormSubmit issues after activation.
-  // FB_ALIAS is filled in once the alias is known; until then the address is kept only
-  // in encoded form (reversed, base64) so it is not plainly in the page source.
-  var FB_ALIAS = '';
-  var FB_ENC = 'bW9jLmxpYW1nQHJldHJhYy50c2lzc2E=';
+  // FormSubmit relay target: the random alias FormSubmit issued after the form was activated.
+  var FB_ALIAS = '8b87270a608ee26e357c11332c039636';
   var RELAY = 'https://formsubmit.co/ajax/';
   var TIMEOUT_MS = 25000;
 
   function target() {
-    if (FB_ALIAS) return FB_ALIAS;
-    try { return atob(FB_ENC).split('').reverse().join(''); } catch (e) { return ''; }
+    return FB_ALIAS;
   }
 
   var CATS = [
