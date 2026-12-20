@@ -1,4 +1,4 @@
-const CACHE_NAME = 'silas-tsv-2026-1-v9';
+const CACHE_NAME = 'silas-tsv-2026-1-v10';
 const CORE_URLS = ['/', '/app/', '/styles.css', '/site.js', '/feedback.js', '/analytics.js', '/gc/count.js', '/manifest.webmanifest', '/og-card.png', '/apple-touch-icon.png', '/how-to-use/', '/about/', '/translation-state/', '/terms/', '/credits/', '/privacy/'];
 self.addEventListener('install', function(e) {
   e.waitUntil(caches.open(CACHE_NAME).then(function(c) { return c.addAll(CORE_URLS); }).then(function() { return self.skipWaiting(); }));
