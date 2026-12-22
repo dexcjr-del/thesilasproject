@@ -690,3 +690,58 @@ a.vnum-link:hover, a.vnum-link:focus-visible { color: var(--accent); border-bott
 .ch-report { margin-top: 14px; text-align: right; }
 .footer-links { margin-top: 6px; font-size: 12px; }
 .footer-links a, .footer-links button { font-size: 12px; }
+
+/* === Design polish 2026-12-21: touch targets, safe areas, tap feedback === */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, summary, input, select, textarea, [role="button"] { -webkit-tap-highlight-color: rgba(94, 60, 34, 0.16); }
+.alpha-bar {
+  padding-top: calc(5px + env(safe-area-inset-top, 0px));
+  padding-left: calc(12px + env(safe-area-inset-left, 0px));
+  padding-right: calc(12px + env(safe-area-inset-right, 0px));
+}
+.alpha-bar strong { white-space: nowrap; }
+.brand { min-height: 32px; align-items: center; }
+
+/* Touch & tablet ergonomics: every primary control reaches a 44px target.
+   Desktop pointer layouts keep the compact editorial sizing. */
+@media (pointer: coarse), (max-width: 1024px) {
+  .icon-btn { min-height: 44px; min-width: 44px; padding: 8px 12px; justify-content: center; }
+  .nav a.cta { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 14px; }
+  .brand { min-height: 44px; }
+  .btn { min-height: 44px; padding-top: 9px; padding-bottom: 9px; }
+  .arc-fpill, .fv-pill {
+    min-height: 44px; padding: 8px 15px; font-size: 12.5px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .arc-filters, .fv-pills { gap: 8px; }
+  .study-chip { min-height: 44px; padding: 8px 12px; }
+  .book-link { min-height: 44px; }
+  .picker-input { min-height: 44px; }
+  .rail-link { min-height: 56px; }
+  .footer-links a, .footer-links button, .tsv-fb-link, .tsv-fb-inline {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 4px 6px;
+  }
+  .tsv-fb-x { width: 44px; height: 44px; }
+  .tsv-fb-btn { min-height: 44px; }
+  summary { min-height: 44px; display: flex; align-items: center; }
+  .ch-scratch-ta { min-height: 44px; }
+}
+@media (max-width: 460px) {
+  .icon-btn { min-height: 44px; padding: 8px 11px; font-size: 12.5px; }
+  .nav a.cta { min-height: 44px; padding: 8px 12px; font-size: 12.5px; }
+  .brand { min-height: 44px; }
+}
+@media (max-width: 959px) {
+  .mobile-tabs {
+    padding-left: calc(10px + env(safe-area-inset-left, 0px));
+    padding-right: calc(10px + env(safe-area-inset-right, 0px));
+  }
+  .arch-tab { min-height: 52px; }
+  .mobile-study-sheet {
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  .site-footer { padding-left: calc(20px + env(safe-area-inset-left, 0px)); padding-right: calc(20px + env(safe-area-inset-right, 0px)); }
+}

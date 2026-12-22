@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Silas Version (TSV) — Offline Edition</title>
 <style>
 /* Calm Archival Theme — Scripture First (Pure CSS + inline SVG, zero external calls) */
@@ -1561,6 +1561,8 @@ html[data-spacing="relaxed"] .verse { margin-bottom: 16px; }
 <meta name="twitter:description" content="Read all 66 books offline with Hebrew &amp; Greek concordance, 35,904 verified connections, Study Guides, and personal Notebook.">
 <meta name="twitter:image" content="https://thesilasproject.com/og-card.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <style>
 /* TSV alpha report / feedback dialog */
 .tsv-fb-dialog { border: 1px solid var(--border); border-radius: 10px; padding: 0; background: var(--surface); color: var(--text); max-width: 540px; width: calc(100% - 24px); box-shadow: 0 12px 32px rgba(0,0,0,0.28); font-family: var(--font-sans); }
@@ -1609,6 +1611,37 @@ html[data-spacing="relaxed"] .verse { margin-bottom: 16px; }
 </style>
 <script src="/analytics.js" defer></script>
 <script data-goatcounter="https://thesilasproject.goatcounter.com/count" data-goatcounter-settings="{&quot;no_onload&quot;:true}" async src="/gc/count.js"></script>
+<style>
+/* Design polish 2026-12-21: touch targets & safe areas for the offline reader (chrome only) */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, a, input, select, textarea, summary { -webkit-tap-highlight-color: rgba(94, 60, 34, 0.16); }
+.topbar {
+  padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  padding-left: calc(12px + env(safe-area-inset-left, 0px));
+  padding-right: calc(12px + env(safe-area-inset-right, 0px));
+}
+@media (pointer: coarse), (max-width: 1024px) {
+  .topbar .btn, .btn { min-height: 44px; }
+  .topbar .btn { min-width: 44px; justify-content: center; }
+  .jump-input { min-height: 44px; }
+  .ch-btn { min-height: 44px; }
+  .sidebar-tabs button, #book-filter { min-height: 44px; }
+  .rail-btn { min-height: 52px; }
+  .brand-home { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-links a, .footer-links button, .tsv-fb-link, .tsv-fb-inline {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 6px;
+  }
+  .tsv-fb-x { width: 44px; height: 44px; }
+  .tsv-fb-btn { min-height: 44px; }
+}
+@media (max-width: 820px) {
+  .mobile-tabs {
+    padding-left: calc(10px + env(safe-area-inset-left, 0px));
+    padding-right: calc(10px + env(safe-area-inset-right, 0px));
+  }
+  .arch-tab { min-height: 52px; }
+}
+</style>
 </head>
 <body>
 <a href="#reader-wrap" class="skip-link">Skip to Scripture text</a>
